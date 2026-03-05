@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GBLACK INTERIOR — Luxury Interior Design · Lagos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,300;0,6..96,400;0,6..96,500;1,6..96,300;1,6..96,400&family=Jost:wght@100;200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════
+   DESIGN TOKENS — LEGIBLE DARK
+═══════════════════════════════ */
+:root {
+  /* Backgrounds — distinct, readable steps */
+  --void:    #0F1117;   /* page base — deep navy-black, not pure black */
+  --pitch:   #161B26;   /* card base */
+  --deep:    #1C2233;   /* section alt */
+  --rich:    #212840;   /* form fields, inputs */
+  --veil:    #263050;   /* hover state */
+  --ash:     #2E3860;   /* borders, accents */
+  --iron:    #3A4570;   /* subtle dividers */
+  --dim:     #8892B0;   /* placeholders, labels */
+  /* Text — HIGH contrast ladder */
+  --dust:    #C8CFDE;   /* body text — very readable */
+  --silver:  #D8DEEB;   /* secondary text */
+  --haze:    #E4E8F2;   /* nav links */
+  --mist:    #EEF0F7;   /* subheadings */
+  --chalk:   #F5F7FF;   /* headings / primary text */
+  /* Gold accents */
+  --aureate: #C9A84C;
+  --gold:    #D4AF6A;
+  --gilded:  #E8C97A;
+  --tarnish: #A07830;
+  --serif:   'Bodoni Moda', Georgia, serif;
+  --sans:    'Jost', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--sans);
+  background: var(--void);
+  color: var(--dust);  /* readable grey-white for all body text */
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  font-weight: 400;    /* up from 300 — sharper at small sizes */
+}
+
+::selection { background: var(--gold); color: var(--void); }
+::-webkit-scrollbar { width: 1px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: var(--gold); }
+
+/* ── GRAIN TEXTURE ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 9000;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: screen;
+}
+
+/* ── CUSTOM CURSOR ── */
+#dot  { position:fixed; width:5px; height:5px; background:var(--gold); border-radius:50%; pointer-events:none; z-index:9999; transition:transform .08s; }
+#ring { position:fixed; width:32px; height:32px; border:1px solid rgba(212,175,106,.5); border-radius:50%; pointer-events:none; z-index:9998; transition:transform .45s cubic-bezier(.23,1,.32,1), width .3s, height .3s, border-color .3s; }
+body:hover #dot, body:hover #ring { opacity:1; }
+
+/* ═══════════════════════════════
+   NAV
+═══════════════════════════════ */
+#nav {
+  position: fixed; top:0; left:0; right:0; z-index: 700;
+  padding: 32px 7%;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: all .55s;
+}
+#nav.inked {
+  padding: 16px 7%;
+  background: rgba(15,17,23,.97);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(212,175,106,.15);
+}
+.n-brand { text-decoration: none; }
+.n-brand-main {
+  font-family: var(--serif); font-size: .95rem; font-weight: 500;
+  letter-spacing: .42em; text-transform: uppercase; color: var(--chalk);
+  line-height: 1; display: block;
+}
+.n-brand-main span { color: var(--gold); }
+.n-brand-tagline {
+  font-family: var(--sans); font-size: .42rem; font-weight: 200;
+  letter-spacing: .55em; text-transform: uppercase; color: var(--gold);
+  opacity: .7; margin-top: 3px; display: block;
+}
+.n-menu { display: flex; gap: 38px; list-style: none; align-items: center; }
+.n-menu a {
+  font-size: .55rem; font-weight: 400; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--haze); text-decoration: none; position: relative; padding-bottom: 2px;
+  transition: color .3s;
+}
+.n-menu a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:1px; background:var(--gold); transition:width .38s; }
+.n-menu a:hover { color: var(--gilded); }
+.n-menu a:hover::after { width: 100%; }
+.n-cta {
+  padding: 8px 22px !important; border: 1px solid rgba(212,175,106,.38) !important;
+  color: var(--gold) !important;
+}
+.n-cta::after { display:none !important; }
+.n-cta:hover { background: var(--gold) !important; color: var(--void) !important; border-color: var(--gold) !important; }
+.n-burger { display:none; flex-direction:column; gap:6px; background:none; border:none; cursor:pointer; }
+.n-burger span { display:block; width:22px; height:1px; background:var(--chalk); transition:.4s; }
+
+/* Mobile Nav */
+.m-nav { display:none; position:fixed; inset:0; background:var(--void); z-index:699; flex-direction:column; justify-content:center; align-items:center; gap:44px; }
+.m-nav.show { display:flex; }
+.m-nav a { font-family:var(--serif); font-size:2.6rem; font-weight:400; color:var(--chalk); text-decoration:none; letter-spacing:.1em; transition:color .3s; }
+.m-nav a:hover { color:var(--gold); }
+.m-nav-x { position:absolute; top:28px; right:7%; background:none; border:none; color:var(--haze); font-size:1.4rem; cursor:pointer; opacity:.7; transition:opacity .3s; }
+.m-nav-x:hover { opacity:1; }
+
+/* ═══════════════════════════════
+   HERO
+═══════════════════════════════ */
+#hero {
+  position: relative; min-height: 100svh; overflow: hidden;
+  display: flex; align-items: flex-end; padding: 0 7% 10%;
+}
+
+.hero-vid-bg {
+  position: absolute; inset: 0; overflow: hidden;
+  background: var(--deep) url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1920&q=85') center/cover no-repeat;
+}
+.hero-vid-bg video {
+  width:100%; height:100%; object-fit:cover;
+  animation: hkz 20s ease-in-out infinite alternate;
+}
+@keyframes hkz { from{transform:scale(1.04)} to{transform:scale(1.12)} }
+
+/* Layered veils for cinematic depth */
+.h-veil-1 { position:absolute; inset:0; background:linear-gradient(160deg, rgba(5,5,5,.9) 0%, rgba(5,5,5,.4) 50%, rgba(5,5,5,.15) 100%); }
+.h-veil-2 { position:absolute; bottom:0; left:0; right:0; height:55%; background:linear-gradient(to top, var(--void) 0%, transparent 100%); }
+.h-veil-3 { position:absolute; inset:0; background:rgba(5,5,5,.25); }
+
+/* Decorative gold geometric lines */
+.h-geo {
+  position: absolute; top:0; right:0; width:38%; height:100%;
+  overflow: hidden; pointer-events:none;
+}
+.h-geo::before {
+  content:'';
+  position: absolute; top:15%; right:12%;
+  width:1px; height:60%;
+  background: linear-gradient(to bottom, transparent, rgba(212,175,106,.35), transparent);
+}
+.h-geo::after {
+  content:'';
+  position: absolute; top:15%; right:calc(12% + 24px);
+  width:1px; height:40%;
+  background: linear-gradient(to bottom, transparent, rgba(212,175,106,.18), transparent);
+}
+
+/* Large ghost text */
+.h-ghost {
+  position: absolute; bottom: -2%; right: 4%;
+  font-family: var(--serif); font-size: clamp(7rem, 15vw, 18rem);
+  font-weight: 300; letter-spacing: -.02em; font-style: italic;
+  color: transparent; -webkit-text-stroke: 1px rgba(212,175,106,.08);
+  line-height: 1; pointer-events:none; white-space:nowrap;
+  animation: hkz 20s ease-in-out infinite alternate; /* parallax feeling */
+}
+
+.hero-content { position:relative; z-index:3; max-width:800px; }
+
+.h-kicker {
+  display: inline-flex; align-items:center; gap:16px; margin-bottom:28px;
+  opacity:0; animation:au .9s .3s forwards;
+}
+.h-kicker-line { width:52px; height:1px; background:var(--gold); }
+.h-kicker-text { font-size:.52rem; font-weight:200; letter-spacing:.5em; text-transform:uppercase; color:var(--gold); }
+
+.h-headline {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 7.5vw, 7.2rem);
+  font-weight: 300; line-height:.96; letter-spacing:-.01em;
+  color: var(--chalk);
+  opacity:0; transform:translateY(52px);
+  animation: au 1.2s .55s forwards;
+}
+.h-headline em { font-style:italic; color:var(--gold); display:block; }
+
+.h-sub {
+  margin-top: 22px; max-width:480px;
+  font-size: .95rem; font-weight: 400; letter-spacing:.04em; line-height:1.85;
+  color: rgba(228,232,242,.75);  /* bright enough to read over video */
+  opacity:0; transform:translateY(24px); animation:au 1s .9s forwards;
+}
+
+.h-actions {
+  display:flex; gap:14px; margin-top:52px; flex-wrap:wrap;
+  opacity:0; transform:translateY(20px); animation:au .9s 1.1s forwards;
+}
+
+.btn-g {
+  display:inline-block; padding:16px 46px;
+  background: var(--gold); color:var(--void);
+  font-family:var(--sans); font-size:.6rem; font-weight:500;
+  letter-spacing:.28em; text-transform:uppercase; text-decoration:none;
+  position:relative; overflow:hidden;
+  transition:transform .3s;
+}
+.btn-g::before { content:''; position:absolute; inset:0; background:var(--gilded); transform:translateX(-101%); transition:transform .4s cubic-bezier(.23,1,.32,1); }
+.btn-g:hover::before { transform:translateX(0); }
+.btn-g:hover { transform:translateY(-2px); }
+.btn-g span { position:relative; z-index:1; }
+
+.btn-o {
+  display:inline-flex; align-items:center; gap:10px; padding:16px 36px;
+  background:transparent; border:1px solid rgba(240,237,232,.15);
+  color:rgba(240,237,232,.55); font-size:.6rem; font-weight:300;
+  letter-spacing:.24em; text-transform:uppercase; text-decoration:none;
+  transition:border-color .35s, color .35s;
+}
+.btn-o:hover { border-color:rgba(212,175,106,.6); color:var(--gold); }
+
+/* Side stats */
+.h-side-stats {
+  position:absolute; right:7%; bottom:10%; z-index:3;
+  display:flex; flex-direction:column; gap:24px;
+  opacity:0; animation:au 1s 1.5s forwards;
+}
+.hss { text-align:right; }
+.hss-n { font-family:var(--serif); font-size:1.9rem; font-weight:300; color:var(--chalk); line-height:1; }
+.hss-n sup { font-size:.7rem; color:var(--gold); }
+.hss-l { font-size:.5rem; font-weight:400; letter-spacing:.22em; text-transform:uppercase; color:var(--silver); margin-top:4px; }
+
+/* Scroll indicator */
+.h-scroll {
+  position:absolute; left:7%; bottom:52px; z-index:3;
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+  opacity:0; animation:au 1s 1.8s forwards;
+}
+.h-scroll-bar {
+  width:1px; height:60px;
+  background:linear-gradient(to bottom, var(--gold), transparent);
+  animation:sba 2.5s 2s ease-in-out infinite;
+}
+@keyframes sba { 0%,100%{opacity:.3;transform:scaleY(.5);transform-origin:top} 50%{opacity:1;transform:scaleY(1)} }
+.h-scroll-t { font-size:.44rem; font-weight:300; letter-spacing:.4em; text-transform:uppercase; color:rgba(200,207,222,.5); writing-mode:vertical-lr; }
+
+/* ── ANIMATIONS ── */
+@keyframes au { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.rx { opacity:0; transform:translateY(32px); transition:opacity .75s, transform .75s; }
+.rx.on { opacity:1; transform:translateY(0); }
+.rx-l { opacity:0; transform:translateX(-28px); transition:opacity .75s, transform .75s; }
+.rx-l.on { opacity:1; transform:translateX(0); }
+
+/* ═══════════════════════════════
+   TICKER
+═══════════════════════════════ */
+.ticker-band {
+  background:var(--rich); padding:13px 0; overflow:hidden; white-space:nowrap;
+  border-top:1px solid rgba(212,175,106,.08);
+  border-bottom:1px solid rgba(212,175,106,.08);
+}
+.tk-inner { display:inline-flex; animation:tkm 28s linear infinite; }
+.tk-item {
+  display:inline-flex; align-items:center; gap:0;
+  font-family:var(--serif); font-size:.62rem; font-weight:400; font-style:italic;
+  letter-spacing:.22em; text-transform:uppercase; color:var(--ash); padding:0 48px;
+}
+.tk-dot { color:var(--gold); margin-left:48px; font-style:normal; }
+@keyframes tkm { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ═══════════════════════════════
+   SHARED
+═══════════════════════════════ */
+section { padding:130px 7%; }
+.s-kicker { display:inline-flex; align-items:center; gap:14px; margin-bottom:16px; }
+.s-kicker-dash { width:36px; height:1px; background:var(--gold); }
+.s-kicker-text { font-size:.52rem; font-weight:400; letter-spacing:.44em; text-transform:uppercase; color:var(--gold); }
+.s-title {
+  font-family:var(--serif); font-size:clamp(2rem,4vw,3.6rem);
+  font-weight:300; line-height:1.08; letter-spacing:.02em; color:var(--chalk);
+}
+.s-title em { font-style:italic; color:var(--gold); }
+.s-body { font-size:.92rem; font-weight:400; color:var(--dust); line-height:2; }
+
+/* ═══════════════════════════════
+   ABOUT
+═══════════════════════════════ */
+#about {
+  padding: 0; display:grid; grid-template-columns:1fr 1fr;
+  min-height:720px; overflow:hidden;
+}
+.ab-photo { position:relative; overflow:hidden; min-height:560px; }
+.ab-photo img {
+  width:100%; height:100%; object-fit:cover; display:block;
+  transition:transform .9s ease;
+  filter:brightness(.72) contrast(1.08) saturate(.9);
+}
+.ab-photo:hover img { transform:scale(1.04); }
+/* Gold shard overlay */
+.ab-photo::after {
+  content:'';
+  position:absolute; bottom:0; right:0;
+  width:2px; height:75%;
+  background:linear-gradient(to top, var(--gold), transparent);
+  opacity:.35;
+}
+.ab-photo-overlay {
+  position:absolute; bottom:36px; left:36px;
+}
+.ab-photo-overlay .yr {
+  font-family:var(--serif); font-size:5rem; font-weight:300;
+  color:rgba(212,175,106,.07); line-height:1; letter-spacing:-.03em;
+}
+.ab-photo-overlay .yr-label {
+  font-size:.48rem; font-weight:400; letter-spacing:.42em;
+  text-transform:uppercase; color:var(--gold); margin-top:-8px;
+}
+.ab-text {
+  background:var(--pitch); padding:90px 8%;
+  display:flex; flex-direction:column; justify-content:center;
+  position:relative;
+}
+.ab-text::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 55% 55% at 105% 55%, rgba(212,175,106,.05) 0%, transparent 70%);
+  pointer-events:none;
+}
+.ab-body { margin-top:22px; max-width:440px; }
+.ab-body p { font-size:.92rem; font-weight:400; color:var(--dust); line-height:2.05; }
+.ab-body p + p { margin-top:16px; }
+.ab-sig { margin-top:40px; }
+.ab-sig-name { font-family:var(--serif); font-size:1.35rem; font-style:italic; font-weight:400; color:var(--chalk); }
+.ab-sig-role { font-size:.48rem; font-weight:400; letter-spacing:.32em; text-transform:uppercase; color:var(--gold); margin-top:5px; }
+.ab-pillars { display:grid; grid-template-columns:1fr 1fr; gap:2px; margin-top:44px; }
+.ab-pillar {
+  background:var(--rich); padding:22px 20px;
+  border-left:2px solid transparent;
+  transition:border-color .4s, background .4s;
+}
+.ab-pillar:hover { border-left-color:var(--gold); background:var(--veil); }
+.ab-pillar-title { font-size:.78rem; font-weight:500; color:var(--chalk); margin-bottom:7px; letter-spacing:.04em; }
+.ab-pillar-body { font-size:.74rem; font-weight:400; color:var(--silver); line-height:1.75; }
+.ab-nums { display:flex; gap:0; margin-top:44px; padding-top:36px; border-top:1px solid rgba(212,175,106,.15); }
+.abn { flex:1; text-align:center; padding:0 8px; border-right:1px solid rgba(255,255,255,.08); }
+.abn:last-child { border-right:none; }
+.abn-n { font-family:var(--serif); font-size:2.3rem; font-weight:300; color:var(--chalk); line-height:1; }
+.abn-n sup { font-size:.85rem; color:var(--gold); }
+.abn-l { font-size:.52rem; font-weight:400; letter-spacing:.18em; text-transform:uppercase; color:var(--silver); margin-top:7px; }
+
+/* ═══════════════════════════════
+   BEFORE / AFTER
+═══════════════════════════════ */
+#baf { background:var(--void); }
+.baf-intro { max-width:560px; margin-bottom:68px; }
+.baf-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
+.baf-card { display:flex; flex-direction:column; gap:0; }
+.baf-slider {
+  position:relative; aspect-ratio:3/4; overflow:hidden;
+  cursor:ew-resize; user-select:none; background:var(--deep);
+}
+.bs-before, .bs-after { position:absolute; inset:0; }
+.bs-before img, .bs-after img { width:100%; height:100%; object-fit:cover; display:block; }
+.bs-before img { filter:brightness(.6) saturate(.5); }
+.bs-after img { filter:brightness(.95) saturate(1.05); }
+.bs-divider {
+  position:absolute; top:0; bottom:0; width:2px; background:var(--gold);
+  z-index:3; cursor:ew-resize; left:50%;
+  box-shadow: 0 0 12px rgba(212,175,106,.4);
+}
+.bs-knob {
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%, -50%);
+  width:40px; height:40px; border-radius:50%;
+  background:var(--gold); display:flex; align-items:center; justify-content:center;
+  box-shadow:0 0 0 4px rgba(212,175,106,.25);
+}
+.bs-knob svg { width:18px; height:18px; stroke:var(--void); fill:none; stroke-width:2.2; }
+.bs-tags {
+  position:absolute; bottom:0; left:0; right:0;
+  display:flex; justify-content:space-between; align-items:flex-end; padding:22px 18px;
+  background:linear-gradient(to top, rgba(5,5,5,.8) 0%, transparent 100%); z-index:2;
+}
+.bs-tag { font-size:.44rem; font-weight:300; letter-spacing:.3em; text-transform:uppercase; padding:5px 10px; }
+.bs-tag-b { background:rgba(5,5,5,.55); color:var(--silver); }
+.bs-tag-a { background:var(--gold); color:var(--void); }
+.baf-meta { background:var(--pitch); padding:22px 24px 26px; }
+.baf-title { font-family:var(--serif); font-size:.95rem; font-weight:400; color:var(--chalk); letter-spacing:.06em; }
+.baf-sub { font-size:.56rem; font-weight:400; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-top:8px; display:flex; align-items:center; gap:8px; }
+.baf-sub::before { content:'◆'; font-size:.4rem; }
+
+/* ═══════════════════════════════
+   VIDEO PORTFOLIO
+═══════════════════════════════ */
+#vids { background:var(--pitch); }
+.vids-head { margin-bottom:60px; }
+.vids-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
+.vcard {
+  position:relative; overflow:hidden; cursor:pointer; background:var(--deep);
+  display:flex; flex-direction:column;
+}
+.vcard-thumb-wrap { position:relative; overflow:hidden; aspect-ratio:16/10; }
+.vcard-img {
+  width:100%; height:100%; object-fit:cover; display:block;
+  transition:transform .7s ease, filter .5s;
+  filter:brightness(.65) saturate(.75);
+}
+.vcard:hover .vcard-img { transform:scale(1.07); filter:brightness(.45) saturate(1); }
+.vcard-play {
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%) scale(.85);
+  z-index:2; transition:transform .4s cubic-bezier(.23,1,.32,1);
+}
+.vcard:hover .vcard-play { transform:translate(-50%,-50%) scale(1); }
+.vcp-outer {
+  width:60px; height:60px; border-radius:50%;
+  border:1px solid rgba(212,175,106,.5);
+  background:rgba(5,5,5,.5);
+  display:flex; align-items:center; justify-content:center;
+  transition:background .4s, border-color .4s;
+}
+.vcard:hover .vcp-outer { background:rgba(212,175,106,.12); border-color:var(--gold); }
+.vcp-outer svg { width:22px; height:22px; fill:var(--gold); margin-left:3px; }
+.vcard-meta { background:var(--deep); padding:18px 22px 22px; border-top:1px solid rgba(255,255,255,.06); }
+.vcard-cat { font-size:.5rem; font-weight:400; letter-spacing:.32em; text-transform:uppercase; color:var(--gold); margin-bottom:7px; }
+.vcard-title { font-family:var(--serif); font-size:.92rem; font-weight:400; color:var(--chalk); letter-spacing:.05em; }
+
+/* Video modal */
+.v-modal { display:none; position:fixed; inset:0; z-index:2000; background:rgba(5,5,5,.97); align-items:center; justify-content:center; }
+.v-modal.open { display:flex; }
+.v-modal-inner { position:relative; width:88%; max-width:1000px; }
+.v-modal-inner iframe { width:100%; aspect-ratio:16/9; border:none; }
+.v-modal-x { position:absolute; top:-44px; right:0; background:none; border:none; color:var(--chalk); font-size:1.5rem; cursor:pointer; opacity:.5; transition:opacity .3s; }
+.v-modal-x:hover { opacity:1; }
+
+/* ═══════════════════════════════
+   SERVICES
+═══════════════════════════════ */
+#services { background:var(--void); position:relative; overflow:hidden; }
+#services::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 50%, rgba(212,175,106,.035) 0%, transparent 70%);
+  pointer-events:none;
+}
+.srv-wrap { display:grid; grid-template-columns:1fr 1.6fr; gap:88px; align-items:start; }
+.srv-left { position:sticky; top:128px; }
+.srv-left .s-body { margin-top:18px; max-width:360px; }
+.srv-cta { margin-top:44px; display:inline-flex; }
+.srv-list { display:flex; flex-direction:column; gap:2px; }
+.srv-item {
+  padding:38px 44px; background:var(--pitch);
+  border-left:2px solid transparent;
+  position:relative; overflow:hidden;
+  transition:background .45s, border-color .45s;
+  cursor:default;
+}
+.srv-item::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(90deg, rgba(212,175,106,.07) 0%, transparent 100%);
+  opacity:0; transition:opacity .45s;
+}
+.srv-item:hover { background:var(--deep); border-left-color:var(--gold); }
+.srv-item:hover::before { opacity:1; }
+.srv-n { font-family:var(--serif); font-size:.62rem; color:var(--gold); margin-bottom:13px; letter-spacing:.1em; }
+.srv-name { font-family:var(--serif); font-size:1.4rem; font-weight:400; color:var(--chalk); margin-bottom:11px; line-height:1.2; }
+.srv-desc { font-size:.88rem; font-weight:400; color:var(--dust); line-height:1.9; }
+.srv-arr { position:absolute; right:36px; top:50%; transform:translateY(-50%); font-size:1.1rem; color:var(--gold); opacity:0; transition:opacity .35s, transform .35s; }
+.srv-item:hover .srv-arr { opacity:1; transform:translateY(-50%) translateX(4px); }
+
+/* ═══════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════ */
+#testi { background:var(--pitch); }
+.testi-wrap { margin-top:58px; display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
+.tcard {
+  background:var(--deep); padding:44px 36px;
+  position:relative; overflow:hidden;
+  border-top:1px solid transparent;
+  transition:border-top-color .4s, background .4s, transform .35s;
+}
+.tcard::before {
+  content:'\201C'; font-family:var(--serif); font-size:8rem; font-weight:300;
+  color:rgba(212,175,106,.07); position:absolute; top:0; left:18px; line-height:1.1; pointer-events:none;
+}
+.tcard:hover { border-top-color:var(--gold); background:var(--veil); transform:translateY(-5px); }
+.tc-stars { display:flex; gap:4px; margin-bottom:22px; }
+.tc-star { color:var(--gold); font-size:.78rem; }
+.tc-q { font-family:var(--serif); font-size:1.05rem; font-style:italic; font-weight:400; color:var(--mist); line-height:1.75; margin-bottom:28px; }
+.tc-sep { width:28px; height:1px; background:rgba(212,175,106,.35); margin-bottom:20px; }
+.tc-name { font-size:.78rem; font-weight:500; color:var(--chalk); letter-spacing:.06em; }
+.tc-role { font-size:.54rem; font-weight:400; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-top:5px; }
+
+/* ═══════════════════════════════
+   CONTACT
+═══════════════════════════════ */
+#contact { background:var(--void); position:relative; overflow:hidden; }
+#contact::before {
+  content:'G';
+  position:absolute; right:-2%; bottom:-8%;
+  font-family:var(--serif); font-size:32rem; font-weight:300; font-style:italic;
+  color:transparent; -webkit-text-stroke:1px rgba(212,175,106,.04);
+  line-height:1; pointer-events:none;
+}
+.contact-grid { display:grid; grid-template-columns:1fr 1.5fr; gap:88px; align-items:start; }
+.contact-left .s-body { margin-top:18px; max-width:380px; }
+.c-reach { margin-top:52px; display:flex; flex-direction:column; gap:3px; }
+.c-btn {
+  display:flex; align-items:center; gap:18px; padding:26px 32px;
+  background:var(--pitch); text-decoration:none;
+  border-left:2px solid transparent;
+  transition:background .4s, border-color .4s;
+}
+.c-btn:hover { background:var(--veil); border-left-color:var(--gold); }
+.c-btn-ico {
+  width:48px; height:48px; flex-shrink:0; background:rgba(212,175,106,.09);
+  border:1px solid rgba(212,175,106,.18); display:flex; align-items:center; justify-content:center;
+  transition:background .4s;
+}
+.c-btn:hover .c-btn-ico { background:rgba(212,175,106,.2); }
+.c-btn-ico svg { width:20px; height:20px; fill:var(--gold); }
+.c-btn-ico svg.strk { fill:none; stroke:var(--gold); stroke-width:1.6; }
+.c-btn-text { display:flex; flex-direction:column; gap:3px; }
+.c-btn-label { font-size:.5rem; font-weight:400; letter-spacing:.32em; text-transform:uppercase; color:var(--gold); }
+.c-btn-val { font-family:var(--serif); font-size:1.08rem; font-weight:400; color:var(--chalk); letter-spacing:.06em; }
+.c-btn-arr { margin-left:auto; font-size:1.1rem; color:var(--gold); opacity:0; transition:opacity .3s, transform .3s; }
+.c-btn:hover .c-btn-arr { opacity:1; transform:translateX(4px); }
+.c-loc { margin-top:36px; padding:24px 28px; background:var(--pitch); border-left:2px solid rgba(212,175,106,.35); }
+.c-loc-label { font-size:.5rem; font-weight:400; letter-spacing:.34em; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+.c-loc-val { font-size:.95rem; font-weight:400; color:var(--chalk); display:flex; align-items:center; gap:10px; }
+.c-loc-val svg { width:14px; height:14px; stroke:var(--gold); fill:none; stroke-width:1.8; }
+
+/* Form */
+.c-form { display:flex; flex-direction:column; gap:2px; }
+.c-row { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
+.c-row.full { grid-template-columns:1fr; }
+.c-field { display:flex; flex-direction:column; }
+.c-field label {
+  font-size:.5rem; font-weight:400; letter-spacing:.3em; text-transform:uppercase;
+  color:var(--silver); padding:13px 18px 0; background:var(--rich);
+}
+.c-field input, .c-field select, .c-field textarea {
+  background:var(--rich); border:none; border-bottom:1.5px solid rgba(255,255,255,.15);
+  padding:9px 18px 16px;
+  font-family:var(--sans); font-size:.92rem; font-weight:400;
+  color:var(--chalk); outline:none; width:100%; border-radius:0;
+  transition:border-bottom-color .3s; appearance:none; -webkit-appearance:none;
+}
+.c-field input:focus, .c-field select:focus, .c-field textarea:focus { border-bottom-color:var(--gold); }
+.c-field textarea { resize:vertical; min-height:120px; }
+.c-field select {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23D4AF6A' stroke-width='1.2' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 18px bottom 16px; cursor:pointer;
+}
+.c-field select option { background:var(--rich); color:var(--chalk); }
+.c-submit {
+  width:100%; padding:20px 32px; background:var(--gold); color:var(--void);
+  border:none; font-family:var(--sans); font-size:.62rem; font-weight:500;
+  letter-spacing:.28em; text-transform:uppercase; cursor:pointer;
+  display:flex; align-items:center; justify-content:space-between;
+  position:relative; overflow:hidden;
+  transition:transform .3s;
+}
+.c-submit::before { content:''; position:absolute; inset:0; background:var(--gilded); transform:translateX(-101%); transition:transform .4s cubic-bezier(.23,1,.32,1); }
+.c-submit:hover::before { transform:translateX(0); }
+.c-submit span { position:relative; z-index:1; }
+.c-submit .arr { font-size:1.2rem; letter-spacing:0; position:relative; z-index:1; }
+
+/* ═══════════════════════════════
+   FLOATING WA
+═══════════════════════════════ */
+.float-wa {
+  position:fixed; bottom:30px; right:28px; z-index:600;
+  width:56px; height:56px; background:#25D366; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  text-decoration:none;
+  box-shadow:0 0 0 0 rgba(37,211,102,.45);
+  animation:wap 2.5s ease-in-out infinite;
+  transition:transform .3s;
+}
+.float-wa:hover { transform:scale(1.1); }
+.float-wa svg { width:26px; height:26px; fill:#fff; }
+@keyframes wap { 0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.4)} 50%{box-shadow:0 0 0 16px rgba(37,211,102,0)} }
+
+/* ═══════════════════════════════
+   FOOTER
+═══════════════════════════════ */
+footer {
+  background:var(--void);
+  border-top:1px solid rgba(212,175,106,.09);
+  padding:80px 7% 32px;
+}
+.ft-cols { display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:48px; padding-bottom:60px; border-bottom:1px solid rgba(255,255,255,.1); }
+.ft-brand-nm {
+  font-family:var(--serif); font-size:1.1rem; font-weight:500;
+  letter-spacing:.38em; text-transform:uppercase; color:var(--chalk);
+}
+.ft-brand-nm span { color:var(--gold); }
+.ft-brand-sub { font-size:.42rem; font-weight:200; letter-spacing:.5em; text-transform:uppercase; color:var(--gold); opacity:.65; margin-top:4px; margin-bottom:18px; }
+.ft-desc { font-size:.78rem; font-weight:400; color:var(--silver); line-height:1.9; max-width:270px; }
+.ft-sep { width:24px; height:1px; background:var(--gold); opacity:.5; margin:22px 0 24px; }
+.ft-ci { display:flex; flex-direction:column; gap:2px; margin-bottom:12px; }
+.ft-ci-l { font-size:.46rem; font-weight:400; letter-spacing:.32em; text-transform:uppercase; color:var(--gold); }
+.ft-ci-v { font-size:.78rem; font-weight:400; color:var(--silver); }
+.ft-col-h { font-family:var(--serif); font-size:.84rem; font-weight:400; color:var(--chalk); margin-bottom:22px; letter-spacing:.08em; }
+.ft-links { list-style:none; display:flex; flex-direction:column; gap:12px; }
+.ft-links a { font-size:.75rem; font-weight:400; color:var(--silver); text-decoration:none; transition:color .3s; letter-spacing:.04em; }
+.ft-links a:hover { color:var(--gold); }
+.ft-base { padding-top:28px; display:flex; justify-content:space-between; font-size:.65rem; font-weight:400; color:rgba(200,207,222,.35); flex-wrap:wrap; gap:10px; }
+.ft-g { color:var(--gold); }
+
+/* ═══════════════════════════════
+   RESPONSIVE
+═══════════════════════════════ */
+@media (max-width: 1100px) {
+  .srv-wrap { grid-template-columns:1fr; }
+  .srv-left { position:static; }
+  .ft-cols { grid-template-columns:1fr 1fr; }
+  .baf-grid { grid-template-columns:1fr 1fr; }
+  .baf-grid .baf-card:last-child { display:none; }
+}
+@media (max-width: 900px) {
+  #about { grid-template-columns:1fr; }
+  .ab-photo { min-height:360px; max-height:420px; }
+  .ab-text { padding:64px 6%; }
+  .contact-grid { grid-template-columns:1fr; gap:60px; }
+  .testi-wrap { grid-template-columns:1fr; }
+  .vids-grid { grid-template-columns:1fr 1fr; }
+  .h-ghost { display:none; }
+}
+@media (max-width: 768px) {
+  section { padding:80px 5%; }
+  #nav { padding:18px 5%; }
+  .n-menu { display:none; }
+  .n-burger { display:flex; }
+  .h-side-stats { display:none; }
+  .baf-grid { grid-template-columns:1fr; }
+  .vids-grid { grid-template-columns:1fr; }
+  .ft-cols { grid-template-columns:1fr; gap:36px; }
+  .ft-base { flex-direction:column; text-align:center; }
+  .c-row { grid-template-columns:1fr; }
+  #dot,#ring { display:none; }
+  .ab-pillars { grid-template-columns:1fr; }
+  .ab-nums { flex-wrap:wrap; }
+}
+@media (max-width: 480px) {
+  .h-actions { flex-direction:column; align-items:flex-start; }
+  .testi-wrap { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="dot"></div>
+<div id="ring"></div>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/2348000000000" class="float-wa" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Video Modal -->
+<div class="v-modal" id="vModal">
+  <div class="v-modal-inner">
+    <button class="v-modal-x" onclick="closeVid()">✕</button>
+    <iframe id="vFrame" src="" allowfullscreen allow="autoplay"></iframe>
+  </div>
+</div>
+
+<!-- ══════════ NAV ══════════ -->
+<nav id="nav">
+  <a href="#" class="n-brand">
+    <span class="n-brand-main">G<span>black</span> Interior</span>
+    <span class="n-brand-tagline">Luxury Interior Design · Lagos</span>
+  </a>
+  <ul class="n-menu">
+    <li><a href="#about">About</a></li>
+    <li><a href="#baf">Projects</a></li>
+    <li><a href="#vids">Portfolio</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testi">Reviews</a></li>
+    <li><a href="#contact" class="n-cta">Enquire</a></li>
+  </ul>
+  <button class="n-burger" onclick="openM()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="m-nav" id="mNav">
+  <button class="m-nav-x" onclick="closeM()">✕</button>
+  <a href="#about" onclick="closeM()">About</a>
+  <a href="#baf" onclick="closeM()">Projects</a>
+  <a href="#vids" onclick="closeM()">Portfolio</a>
+  <a href="#services" onclick="closeM()">Services</a>
+  <a href="#testi" onclick="closeM()">Reviews</a>
+  <a href="#contact" onclick="closeM()">Contact</a>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="hero-vid-bg">
+    <video autoplay muted loop playsinline preload="auto"
+      poster="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1920&q=85">
+      <source src="https://cdn.coverr.co/videos/coverr-modern-living-room-4740/1080p.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="h-veil-1"></div>
+  <div class="h-veil-2"></div>
+  <div class="h-veil-3"></div>
+  <div class="h-geo"></div>
+  <div class="h-ghost">Gblack</div>
+
+  <div class="hero-content">
+    <div class="h-kicker">
+      <div class="h-kicker-line"></div>
+      <span class="h-kicker-text">Lagos, Nigeria · Luxury Interior Design · Est. 2018</span>
+    </div>
+    <h1 class="h-headline">
+      Designing
+      <em>Timeless</em>
+      Luxury Spaces
+    </h1>
+    <p class="h-sub">Transforming residential and commercial interiors into works of art — built for those who demand nothing less than extraordinary.</p>
+    <div class="h-actions">
+      <a href="#baf" class="btn-g"><span>View Our Projects</span></a>
+      <a href="#contact" class="btn-o">Book Consultation →</a>
+    </div>
+  </div>
+
+  <div class="h-side-stats">
+    <div class="hss">
+      <div class="hss-n">120<sup>+</sup></div>
+      <div class="hss-l">Spaces Designed</div>
+    </div>
+    <div class="hss">
+      <div class="hss-n">6<sup>+</sup></div>
+      <div class="hss-l">Years Active</div>
+    </div>
+    <div class="hss">
+      <div class="hss-n">100<sup>%</sup></div>
+      <div class="hss-l">Client Satisfaction</div>
+    </div>
+  </div>
+
+  <div class="h-scroll">
+    <div class="h-scroll-bar"></div>
+    <span class="h-scroll-t">Discover</span>
+  </div>
+</section>
+
+<!-- Ticker -->
+<div class="ticker-band">
+  <div class="tk-inner">
+    <span class="tk-item">Residential Design<span class="tk-dot">✦</span></span>
+    <span class="tk-item">Commercial Transformation<span class="tk-dot">✦</span></span>
+    <span class="tk-item">Custom Furniture & Finishing<span class="tk-dot">✦</span></span>
+    <span class="tk-item">Project Supervision<span class="tk-dot">✦</span></span>
+    <span class="tk-item">Lagos, Nigeria<span class="tk-dot">✦</span></span>
+    <span class="tk-item">Timeless Luxury<span class="tk-dot">✦</span></span>
+    <span class="tk-item">Residential Design<span class="tk-dot">✦</span></span>
+    <span class="tk-item">Commercial Transformation<span class="tk-dot">✦</span></span>
+    <span class="tk-item">Custom Furniture & Finishing<span class="tk-dot">✦</span></span>
+    <span class="tk-item">Project Supervision<span class="tk-dot">✦</span></span>
+    <span class="tk-item">Lagos, Nigeria<span class="tk-dot">✦</span></span>
+    <span class="tk-item">Timeless Luxury<span class="tk-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section id="about" style="padding:0">
+  <div class="ab-photo rx-l">
+    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=85" alt="Gblack Interior — Lagos">
+    <div class="ab-photo-overlay">
+      <div class="yr">2018</div>
+      <div class="yr-label">Est. Lagos</div>
+    </div>
+  </div>
+  <div class="ab-text">
+    <div class="s-kicker rx"><div class="s-kicker-dash"></div><span class="s-kicker-text">Our Story</span></div>
+    <h2 class="s-title rx">The Art of<br><em>Intentional Space</em></h2>
+    <div class="ab-body">
+      <p class="rx">Gblack Interior was born from a single conviction: that every space has the potential to become something transcendent. Based in Lagos, Nigeria, we are the studio that discerning clients trust when nothing short of extraordinary will do.</p>
+      <p class="rx">From penthouse residences in Banana Island to landmark commercial interiors on Victoria Island, our portfolio is a testament to the belief that luxury is not decoration — it is a way of seeing, thinking, and creating.</p>
+    </div>
+    <div class="ab-sig rx">
+      <div class="ab-sig-name">Gbolahan Adeyemi</div>
+      <div class="ab-sig-role">Founder & Principal Designer · Gblack Interior</div>
+    </div>
+    <div class="ab-pillars rx">
+      <div class="ab-pillar">
+        <div class="ab-pillar-title">Precision Craft</div>
+        <div class="ab-pillar-body">Every millimetre is intentional. We obsess over detail so you don't have to.</div>
+      </div>
+      <div class="ab-pillar">
+        <div class="ab-pillar-title">Rare Materials</div>
+        <div class="ab-pillar-body">Sourced from global suppliers. Only grade-A finishes make the cut.</div>
+      </div>
+      <div class="ab-pillar">
+        <div class="ab-pillar-title">On Time, Always</div>
+        <div class="ab-pillar-body">Structured timelines, transparent process, zero compromises on delivery.</div>
+      </div>
+      <div class="ab-pillar">
+        <div class="ab-pillar-title">Lasting Support</div>
+        <div class="ab-pillar-body">Our relationship extends beyond handover — you're always covered.</div>
+      </div>
+    </div>
+    <div class="ab-nums rx">
+      <div class="abn"><div class="abn-n">120<sup>+</sup></div><div class="abn-l">Projects</div></div>
+      <div class="abn"><div class="abn-n">6<sup>+</sup></div><div class="abn-l">Years</div></div>
+      <div class="abn"><div class="abn-n">98<sup>%</sup></div><div class="abn-l">Satisfaction</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ BEFORE & AFTER ══════════ -->
+<section id="baf">
+  <div class="baf-intro rx">
+    <div class="s-kicker"><div class="s-kicker-dash"></div><span class="s-kicker-text">Transformations</span></div>
+    <h2 class="s-title">Before &amp; <em>After</em></h2>
+    <p class="s-body" style="margin-top:16px;max-width:480px">Drag the divider to reveal the full transformation. Real spaces — reimagined from bare shell to breathtaking masterpiece.</p>
+  </div>
+  <div class="baf-grid">
+
+    <!-- Slider 1 -->
+    <div class="baf-card rx">
+      <div class="baf-slider" id="s1">
+        <div class="bs-before"><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=800&q=80" alt="Before"></div>
+        <div class="bs-after" id="a1" style="clip-path:inset(0 50% 0 0)"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80" alt="After"></div>
+        <div class="bs-divider" id="d1" style="left:50%">
+          <div class="bs-knob">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 3 12 9 6" transform="translate(8,0)"/></svg>
+          </div>
+        </div>
+        <div class="bs-tags">
+          <span class="bs-tag bs-tag-b">Before</span>
+          <span class="bs-tag bs-tag-a">After</span>
+        </div>
+      </div>
+      <div class="baf-meta">
+        <div class="baf-title">Banana Island Residence</div>
+        <div class="baf-sub">Ikoyi, Lagos · Full Interior</div>
+      </div>
+    </div>
+
+    <!-- Slider 2 -->
+    <div class="baf-card rx">
+      <div class="baf-slider" id="s2">
+        <div class="bs-before"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80" alt="Before"></div>
+        <div class="bs-after" id="a2" style="clip-path:inset(0 50% 0 0)"><img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=800&q=80" alt="After"></div>
+        <div class="bs-divider" id="d2" style="left:50%">
+          <div class="bs-knob">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 3 12 9 6" transform="translate(8,0)"/></svg>
+          </div>
+        </div>
+        <div class="bs-tags">
+          <span class="bs-tag bs-tag-b">Before</span>
+          <span class="bs-tag bs-tag-a">After</span>
+        </div>
+      </div>
+      <div class="baf-meta">
+        <div class="baf-title">Lekki Phase 1 Penthouse</div>
+        <div class="baf-sub">Lekki, Lagos · Living &amp; Dining</div>
+      </div>
+    </div>
+
+    <!-- Slider 3 -->
+    <div class="baf-card rx">
+      <div class="baf-slider" id="s3">
+        <div class="bs-before"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" alt="Before"></div>
+        <div class="bs-after" id="a3" style="clip-path:inset(0 50% 0 0)"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="After"></div>
+        <div class="bs-divider" id="d3" style="left:50%">
+          <div class="bs-knob">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 3 12 9 6" transform="translate(8,0)"/></svg>
+          </div>
+        </div>
+        <div class="bs-tags">
+          <span class="bs-tag bs-tag-b">Before</span>
+          <span class="bs-tag bs-tag-a">After</span>
+        </div>
+      </div>
+      <div class="baf-meta">
+        <div class="baf-title">VI Corporate HQ</div>
+        <div class="baf-sub">Victoria Island · Commercial</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ VIDEO PORTFOLIO ══════════ -->
+<section id="vids">
+  <div class="vids-head rx">
+    <div class="s-kicker"><div class="s-kicker-dash"></div><span class="s-kicker-text">Video Portfolio</span></div>
+    <h2 class="s-title">Watch the <em>Work</em></h2>
+  </div>
+  <div class="vids-grid">
+    <div class="vcard rx" onclick="openVid('https://www.youtube.com/embed/videoseries?list=PLbpi6ZahtOH6Ar_3GPy3workingID')">
+      <div class="vcard-thumb-wrap">
+        <img class="vcard-img" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700&q=80" alt="">
+        <div class="vcard-play"><div class="vcp-outer"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div>
+      </div>
+      <div class="vcard-meta"><div class="vcard-cat">Residential</div><div class="vcard-title">Banana Island Master Suite — Full Reveal</div></div>
+    </div>
+    <div class="vcard rx" onclick="openVid('https://www.youtube.com/embed/dQw4w9WgXcQ')">
+      <div class="vcard-thumb-wrap">
+        <img class="vcard-img" src="https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=700&q=80" alt="">
+        <div class="vcard-play"><div class="vcp-outer"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div>
+      </div>
+      <div class="vcard-meta"><div class="vcard-cat">Commercial</div><div class="vcard-title">Victoria Island Executive Office Transformation</div></div>
+    </div>
+    <div class="vcard rx" onclick="openVid('https://www.youtube.com/embed/dQw4w9WgXcQ')">
+      <div class="vcard-thumb-wrap">
+        <img class="vcard-img" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=700&q=80" alt="">
+        <div class="vcard-play"><div class="vcp-outer"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div>
+      </div>
+      <div class="vcard-meta"><div class="vcard-cat">Custom Design</div><div class="vcard-title">Lekki Penthouse — Complete Before &amp; After</div></div>
+    </div>
+    <div class="vcard rx" onclick="openVid('https://www.youtube.com/embed/dQw4w9WgXcQ')">
+      <div class="vcard-thumb-wrap">
+        <img class="vcard-img" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&q=80" alt="">
+        <div class="vcard-play"><div class="vcp-outer"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div>
+      </div>
+      <div class="vcard-meta"><div class="vcard-cat">Residential</div><div class="vcard-title">Ikoyi Family Home — Living &amp; Dining Suite</div></div>
+    </div>
+    <div class="vcard rx" onclick="openVid('https://www.youtube.com/embed/dQw4w9WgXcQ')">
+      <div class="vcard-thumb-wrap">
+        <img class="vcard-img" src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=700&q=80" alt="">
+        <div class="vcard-play"><div class="vcp-outer"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div>
+      </div>
+      <div class="vcard-meta"><div class="vcard-cat">Commercial</div><div class="vcard-title">Eko Atlantic Boutique Hotel — Lobby &amp; Bar</div></div>
+    </div>
+    <div class="vcard rx" onclick="openVid('https://www.youtube.com/embed/dQw4w9WgXcQ')">
+      <div class="vcard-thumb-wrap">
+        <img class="vcard-img" src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=700&q=80" alt="">
+        <div class="vcard-play"><div class="vcp-outer"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div>
+      </div>
+      <div class="vcard-meta"><div class="vcard-cat">Custom Design</div><div class="vcard-title">Bespoke Walk-in Wardrobe &amp; Master Suite</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SERVICES ══════════ -->
+<section id="services">
+  <div class="srv-wrap">
+    <div class="srv-left">
+      <div class="s-kicker rx"><div class="s-kicker-dash"></div><span class="s-kicker-text">What We Do</span></div>
+      <h2 class="s-title rx">Our <em>Services</em></h2>
+      <p class="s-body srv-left rx">We bring five years of obsessive craftsmanship, rare materials sourcing, and visionary design thinking to every project we accept.</p>
+      <div class="srv-cta rx"><a href="#contact" class="btn-g"><span>Start a Project →</span></a></div>
+    </div>
+    <div class="srv-list">
+      <div class="srv-item rx">
+        <div class="srv-n">01</div>
+        <h3 class="srv-name">Residential Interior Design</h3>
+        <p class="srv-desc">From concept to completion — we design private homes that reflect personality while achieving the apex of luxury living. Master suites, living rooms, kitchens, dining areas: each space curated with obsessive precision.</p>
+        <span class="srv-arr">→</span>
+      </div>
+      <div class="srv-item rx">
+        <div class="srv-n">02</div>
+        <h3 class="srv-name">Commercial Space Transformation</h3>
+        <p class="srv-desc">Hotels, restaurants, offices, and retail — we create commercial environments that communicate power, prestige, and purpose. Spaces that impress clients, inspire teams, and define brands.</p>
+        <span class="srv-arr">→</span>
+      </div>
+      <div class="srv-item rx">
+        <div class="srv-n">03</div>
+        <h3 class="srv-name">Custom Furniture & Finishing</h3>
+        <p class="srv-desc">Bespoke pieces built to your exact vision. Handcrafted wardrobes, statement dining tables, custom upholstery — using the finest available woods, metals, marble, and fabrics from global suppliers.</p>
+        <span class="srv-arr">→</span>
+      </div>
+      <div class="srv-item rx">
+        <div class="srv-n">04</div>
+        <h3 class="srv-name">Project Supervision</h3>
+        <p class="srv-desc">Already have a contractor? We supervise the full build execution to ensure your design vision is delivered exactly as intended. On-site oversight, quality checks, zero shortcuts — ever.</p>
+        <span class="srv-arr">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TESTIMONIALS ══════════ -->
+<section id="testi">
+  <div class="rx">
+    <div class="s-kicker"><div class="s-kicker-dash"></div><span class="s-kicker-text">Client Voices</span></div>
+    <h2 class="s-title">Words From <em>Our Clients</em></h2>
+  </div>
+  <div class="testi-wrap">
+    <div class="tcard rx">
+      <div class="tc-stars"><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span></div>
+      <p class="tc-q">"Gblack Interior transformed our home into something that rivals the finest residences in Dubai. The precision of execution, the materials — everything was beyond our imagination. Truly world-class work."</p>
+      <div class="tc-sep"></div>
+      <div class="tc-name">Alhaji Musa Ibrahim</div>
+      <div class="tc-role">Banana Island Residence · Lagos</div>
+    </div>
+    <div class="tcard rx">
+      <div class="tc-stars"><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span></div>
+      <p class="tc-q">"We hired Gblack for our Victoria Island headquarters and the result is extraordinary. Clients walk in and immediately understand who we are as a company. The design speaks before we say a word."</p>
+      <div class="tc-sep"></div>
+      <div class="tc-name">Mrs. Adaeze Okonkwo</div>
+      <div class="tc-role">CEO · Commercial Office · VI, Lagos</div>
+    </div>
+    <div class="tcard rx">
+      <div class="tc-stars"><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span></div>
+      <p class="tc-q">"The custom wardrobe and master bedroom Gblack created for my Lekki penthouse is a masterpiece. My guests genuinely cannot believe they're still in Lagos. Absolutely phenomenal work — every single detail."</p>
+      <div class="tc-sep"></div>
+      <div class="tc-name">Mr. Seun Adeleke</div>
+      <div class="tc-role">Lekki Phase 1 Penthouse · Lagos</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="s-kicker rx"><div class="s-kicker-dash"></div><span class="s-kicker-text">Let's Begin</span></div>
+      <h2 class="s-title rx">Transform Your<br><em>Space Today</em></h2>
+      <p class="s-body rx" style="margin-top:16px">Reach out via WhatsApp, call directly, or fill the form. Our first consultation is always complimentary.</p>
+      <div class="c-reach rx">
+        <a href="https://wa.me/2348000000000" class="c-btn" target="_blank">
+          <div class="c-btn-ico">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </div>
+          <div class="c-btn-text">
+            <span class="c-btn-label">WhatsApp</span>
+            <span class="c-btn-val">+234 800 000 0000</span>
+          </div>
+          <span class="c-btn-arr">→</span>
+        </a>
+        <a href="tel:+2348000000000" class="c-btn">
+          <div class="c-btn-ico">
+            <svg class="strk" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72 12.05 12.05 0 00.65 2.6 2 2 0 01-.45 2.1L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.05 12.05 0 002.6.65A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div class="c-btn-text">
+            <span class="c-btn-label">Call Directly</span>
+            <span class="c-btn-val">+234 800 000 0000</span>
+          </div>
+          <span class="c-btn-arr">→</span>
+        </a>
+      </div>
+      <div class="c-loc rx">
+        <div class="c-loc-label">Studio Location</div>
+        <div class="c-loc-val">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Lagos, Nigeria
+        </div>
+      </div>
+    </div>
+
+    <form class="c-form rx" onsubmit="handleForm(event)">
+      <div class="c-row">
+        <div class="c-field"><label>Full Name</label><input type="text" placeholder="Your full name" required></div>
+        <div class="c-field"><label>Phone / WhatsApp</label><input type="tel" placeholder="+234 800 000 0000" required></div>
+      </div>
+      <div class="c-row">
+        <div class="c-field"><label>Email Address</label><input type="email" placeholder="you@email.com"></div>
+        <div class="c-field"><label>Service</label>
+          <select>
+            <option value="" disabled selected>Select a service</option>
+            <option>Residential Interior Design</option>
+            <option>Commercial Transformation</option>
+            <option>Custom Furniture & Finishing</option>
+            <option>Project Supervision</option>
+          </select>
+        </div>
+      </div>
+      <div class="c-row full">
+        <div class="c-field"><label>Budget Range</label>
+          <select>
+            <option value="" disabled selected>Select budget</option>
+            <option>Under ₦2,000,000</option>
+            <option>₦2M – ₦10M</option>
+            <option>₦10M – ₦30M</option>
+            <option>₦30M – ₦100M</option>
+            <option>₦100M+</option>
+          </select>
+        </div>
+      </div>
+      <div class="c-row full">
+        <div class="c-field"><label>Project Details</label>
+          <textarea placeholder="Describe your space — location, size, current state, your vision, timeline…"></textarea>
+        </div>
+      </div>
+      <button type="submit" class="c-submit">
+        <span>Submit Your Enquiry</span>
+        <span class="arr">→</span>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="ft-cols">
+    <div>
+      <div class="ft-brand-nm">G<span>black</span> Interior</div>
+      <div class="ft-brand-sub">Luxury Interior Design</div>
+      <p class="ft-desc">Transforming residential and commercial interiors into timeless works of art. Based in Lagos, Nigeria — designing for those who demand the extraordinary.</p>
+      <div class="ft-sep"></div>
+      <div class="ft-ci"><span class="ft-ci-l">Location</span><span class="ft-ci-v">Lagos, Nigeria</span></div>
+      <div class="ft-ci"><span class="ft-ci-l">WhatsApp</span><span class="ft-ci-v">+234 800 000 0000</span></div>
+      <div class="ft-ci"><span class="ft-ci-l">Email</span><span class="ft-ci-v"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="177f727b7b785770757b76747c7e796372657e78653974787a">[email&#160;protected]</a></span></div>
+    </div>
+    <div>
+      <p class="ft-col-h">Services</p>
+      <ul class="ft-links">
+        <li><a href="#services">Residential Design</a></li>
+        <li><a href="#services">Commercial Transformation</a></li>
+        <li><a href="#services">Custom Furniture</a></li>
+        <li><a href="#services">Project Supervision</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ft-col-h">Company</p>
+      <ul class="ft-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#baf">Transformations</a></li>
+        <li><a href="#vids">Video Portfolio</a></li>
+        <li><a href="#testi">Client Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="ft-col-h">Follow</p>
+      <ul class="ft-links">
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Pinterest</a></li>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="https://wa.me/2348000000000">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-base">
+    <span>© 2025 Gblack Interior. All rights reserved.</span>
+    <span>Luxury Interior Design · <span class="ft-g">Lagos, Nigeria</span></span>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ─── CURSOR ─── */
+const dot = document.getElementById('dot');
+const ring = document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => {
+  mx=e.clientX; my=e.clientY;
+  dot.style.transform = `translate(${mx-2.5}px,${my-2.5}px)`;
+});
+(function raf(){
+  rx+=(mx-rx-16)*0.11; ry+=(my-ry-16)*0.11;
+  ring.style.transform=`translate(${rx}px,${ry}px)`;
+  requestAnimationFrame(raf);
+})();
+document.querySelectorAll('a,button,.vcard,.srv-item,.tcard,.baf-slider').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ ring.style.width='52px'; ring.style.height='52px'; ring.style.borderColor='rgba(212,175,106,.7)'; });
+  el.addEventListener('mouseleave',()=>{ ring.style.width='32px'; ring.style.height='32px'; ring.style.borderColor='rgba(212,175,106,.5)'; });
+});
+
+/* ─── NAV SCROLL ─── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', ()=>nav.classList.toggle('inked', window.scrollY>55));
+
+/* ─── MOBILE NAV ─── */
+function openM(){ document.getElementById('mNav').classList.add('show'); }
+function closeM(){ document.getElementById('mNav').classList.remove('show'); }
+
+/* ─── BEFORE/AFTER SLIDERS ─── */
+function makeSlider(wrapId, afterId, divId){
+  const wrap = document.getElementById(wrapId);
+  const after = document.getElementById(afterId);
+  const div = document.getElementById(divId);
+  if(!wrap) return;
+  let drag = false;
+  const setPos = pct => {
+    pct = Math.max(2, Math.min(98, pct));
+    div.style.left = pct+'%';
+    after.style.clipPath = `inset(0 ${100-pct}% 0 0)`;
+  };
+  const getP = x => ((x - wrap.getBoundingClientRect().left) / wrap.offsetWidth) * 100;
+  div.addEventListener('mousedown', e=>{ drag=true; e.preventDefault(); });
+  div.addEventListener('touchstart', ()=>drag=true, {passive:true});
+  wrap.addEventListener('mousemove', e=>{ if(drag) setPos(getP(e.clientX)); });
+  wrap.addEventListener('touchmove', e=>{ if(drag) setPos(getP(e.touches[0].clientX)); }, {passive:true});
+  window.addEventListener('mouseup', ()=>drag=false);
+  window.addEventListener('touchend', ()=>drag=false);
+}
+makeSlider('s1','a1','d1');
+makeSlider('s2','a2','d2');
+makeSlider('s3','a3','d3');
+
+/* ─── VIDEO MODAL ─── */
+function openVid(src){
+  document.getElementById('vFrame').src = src+'?autoplay=1';
+  document.getElementById('vModal').classList.add('open');
+}
+function closeVid(){
+  document.getElementById('vFrame').src='';
+  document.getElementById('vModal').classList.remove('open');
+}
+document.getElementById('vModal').addEventListener('click',function(e){
+  if(e.target===this) closeVid();
+});
+
+/* ─── SCROLL REVEAL ─── */
+const revEls = document.querySelectorAll('.rx,.rx-l');
+const revObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const par = e.target.closest('.srv-list,.testi-wrap,.vids-grid,.baf-grid,.ab-pillars,.c-form');
+      const idx = par ? [...par.children].indexOf(e.target) : 0;
+      setTimeout(()=>e.target.classList.add('on'), idx*100);
+      revObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.07});
+revEls.forEach(el=>revObs.observe(el));
+
+/* ─── FORM ─── */
+function handleForm(e){
+  e.p
